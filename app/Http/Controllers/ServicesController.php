@@ -2,30 +2,19 @@
 
 namespace App\Http\Controllers;
 
-
-use DB;
+use App\Service;
 
 class ServicesController extends Controller
 {
-
-    function index()
+    public function index()
     {
-        /*$data = DB::table('services')->paginate(6);*/
-        $data=[];
-        return view('services.index', compact('data'));
+        return view('services.index');
     }
 
-
-    function fetch_data()
+    public function serviceDetails($id)
     {
-        if(request()->ajax())
-        {
-            $data = DB::table('services')->paginate(6);
-            return view('services.services-content', compact('data'))->render();
-        }
-    }
-    function serviceDetails($id){
-        $service =\App\Service::find($id);
+        $service = Service::findOrFail($id);
+
         return view('services.service-details', compact('service'));
     }
 }

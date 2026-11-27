@@ -22,7 +22,7 @@
                     <h1>Services</h1>
                     <ol class="breadcrumb">
                         <li class="breadcrumb-item">
-                            <a href="./">Home</a>
+                            <a href="/">Home</a>
                         </li>
                         <li class="breadcrumb-item active">
                             Services
@@ -89,7 +89,7 @@
                             </h6>
 
                             <p>
-                                Pork chop pork belly hamburger prosciutto, fatback andouille flank.
+                                Modern, responsive websites designed around your brand and your customers.
                             </p>
                         </div>
                     </div>

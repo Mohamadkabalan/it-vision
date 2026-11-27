@@ -30,4 +30,9 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'google_maps' => [
+        // Browser key: restrict it to your domain(s) in the Google Cloud console.
+        'key' => env('GOOGLE_MAPS_API_KEY'),
+    ],
+
 ];

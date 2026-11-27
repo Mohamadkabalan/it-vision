@@ -24,7 +24,7 @@ $galleries=\App\Gallery::all()->groupBy('type');
                         @foreach($group as $gallery)
                             <div class="vertical-item item-gallery content-absolute text-center ds {{str_replace(' ','-',$key)}}">
                                 <div class="item-media">
-                                    <img src="{{ asset('storage/'.$gallery->image)}}" alt="">
+                                    <img src="{{ asset('storage/'.$gallery->image)}}" alt="{{ ucwords($key) }}" loading="lazy">
                                     <div class="media-links">
 
                                     </div>

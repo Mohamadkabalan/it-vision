@@ -59,5 +59,15 @@ class RouteServiceProvider extends ServiceProvider
         RateLimiter::for('api', function (Request $request) {
             return Limit::perMinute(60)->by(optional($request->user())->id ?: $request->ip());
         });
+
+        // Contact and careers forms: a few submissions per IP to curb spam.
+        RateLimiter::for('forms', function (Request $request) {
+            return Limit::perMinute(5)->by($request->ip())->response(function () {
+                return response()->json([
+                    'status' => 429,
+                    'message' => 'Too many submissions. Please wait a minute and try again.',
+                ], 429);
+            });
+        });
     }
 }

@@ -4,7 +4,7 @@
             <div class="row">
                 <div class="divider-20 d-none d-xl-block"></div>
                 <div class="col-md-12 mt-4 text-center animate" data-animation="fadeInUp">
-                    <img class="margin-negative" src="{{ asset('images//footer_logo.png') }}" alt="">
+                    <img class="margin-negative" src="{{ asset('images/footer_logo.png') }}" alt="IT Vision">
                     <div class="widget widget_social_buttons">
                         <a href="https://www.facebook.com/ONLINEITVISION" target="_blank" class="fa fa-facebook color-icon" title="facebook"></a>
                         <a href="https://www.instagram.com/it_vision_lb/" target="_blank" class="fa fa-instagram color-icon" title="instagram"></a>
@@ -23,7 +23,7 @@
             <div class="divider-20 d-none d-lg-block"></div>
             <div class="col-md-12 text-center">
                 <p>&copy; Copyright
-                    <span class="copyright_year">2022</span> All Rights Reserved</p>
+                    <span class="copyright_year">{{ date('Y') }}</span> All Rights Reserved</p>
             </div>
             <div class="divider-20 d-none d-lg-block"></div>
         </div>

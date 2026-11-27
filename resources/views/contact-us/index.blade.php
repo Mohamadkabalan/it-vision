@@ -23,7 +23,7 @@
                     <h1>Contact</h1>
                     <ol class="breadcrumb">
                         <li class="breadcrumb-item">
-                            <a href="./">Home</a>
+                            <a href="/">Home</a>
                         </li>
                         <li class="breadcrumb-item active">
                             Contact
@@ -189,30 +189,35 @@
 @endsection
 
 @push('scripts')
-    <script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDnUKjS6BAjGhL8XL8SacAYmDQMpWEchXs&callback=initMap&libraries=&v=weekly"></script>
+    @if(config('services.google_maps.key'))
+        <script src="https://maps.googleapis.com/maps/api/js?key={{ urlencode(config('services.google_maps.key')) }}&callback=Function.prototype&v=weekly"></script>
+    @endif
     <script>
-        $(document).ready(function() {
-            $(document).on('submit','#contactForm',function(e){
-                e.preventDefault();
-                $.ajax({
-                    url: "/contact/create",
-                    method: "POST",
-                    data : new FormData(this),
-                    dataType: "json",
-                    contentType: false,
-                    cache: false,
-                    processData:false,
-                    success: function (data) {
-                        if(data.status==200){
-                            $('#contactForm')[0].reset();
-                            $('#alert-message').html(data.message);
-                            $('.alert').addClass('alert-success');
-                        }else{
-                            $('#alert-message').html(data.message);
-                            $('.alert').addClass('alert-danger');
-                        }
-                    }
-                });
+        $(document).on('submit', '#contactForm', function (e) {
+            e.preventDefault();
+            var form = this;
+            var $button = $(form).find('[type=submit]').prop('disabled', true);
+            var $message = $('#alert-message');
+            var showAlert = function (ok, text) {
+                $message.text(text).closest('.alert')
+                    .removeClass('alert-success alert-danger')
+                    .addClass(ok ? 'alert-success' : 'alert-danger');
+            };
+            $.ajax({
+                url: @json(route('contact.store', [], false)),
+                method: 'POST',
+                data: new FormData(form),
+                dataType: 'json',
+                contentType: false,
+                cache: false,
+                processData: false
+            }).done(function (data) {
+                form.reset();
+                showAlert(true, data.message);
+            }).fail(function (xhr) {
+                showAlert(false, (xhr.responseJSON && xhr.responseJSON.message) || 'Message not sent, please contact our office.');
+            }).always(function () {
+                $button.prop('disabled', false);
             });
         });
     </script>

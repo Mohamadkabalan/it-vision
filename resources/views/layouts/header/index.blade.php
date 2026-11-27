@@ -3,8 +3,8 @@
         <div class="container-fluid">
             <div class="row align-items-center">
                 <div class="col-xl-2 col-lg-3 col-11">
-                    <a href="./" class="logo text-center">
-                        <img src="{{ asset('images/logo.png') }}" alt="">
+                    <a href="/" class="logo text-center">
+                        <img src="{{ asset('images/logo.png') }}" alt="IT Vision">
                     </a>
                 </div>
                 <div class="col-xl-8 col-lg-6 col-1 text-sm-center">
@@ -28,7 +28,7 @@
                             <li  class=" @if($page=='career') active @endif">
                                 <a href="/career">Career</a>
                             </li>
-                            <li  class=" @if($page=='contact') active @endif">
+                            <li  class=" @if($page=='contact-us') active @endif">
                                 <a href="/contact-us">Contacts</a>
                             </li>
                         </ul>

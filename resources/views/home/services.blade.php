@@ -49,7 +49,7 @@
                         </h6>
 
                         <p>
-                            Pork chop pork belly hamburger prosciutto, fatback andouille flank.
+                            Modern, responsive websites designed around your brand and your customers.
                         </p>
                     </div>
                 </div>

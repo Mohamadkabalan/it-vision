@@ -23,7 +23,7 @@
                     <h1>Career</h1>
                     <ol class="breadcrumb">
                         <li class="breadcrumb-item">
-                            <a href="./">Home</a>
+                            <a href="/">Home</a>
                         </li>
                         <li class="breadcrumb-item active">
                             Career
@@ -68,27 +68,24 @@
                     </div>
                     <div class="col-sm-6">
                         <div class="form-group has-placeholder">
-                            <label for="subject">Position
+                            <label for="position">Position
                                 <span class="required">*</span>
                             </label>
                             <select required id="position" name="position" aria-required="true"  class="form-control" style="height: 60px;">
                                 <option value="">Select</option>
-                                <option value="Sales Manager">Sales Manager</option>
-                                <option value="Sales">Sales</option>
-                                <option value="Web Developer">Web Developer</option>
-                                <option value="Graphic Designer">Graphic Designer</option>
+                                @foreach(\App\Career::POSITIONS as $position)
+                                    <option value="{{ $position }}">{{ $position }}</option>
+                                @endforeach
                             </select>
                         </div>
                     </div>
                     <div class="col-sm-12">
-                        <label for="resume">Resume
-                            <span class="required">*</span>
-                        </label>
                         <div class="form-group has-placeholder">
                             <label for="resume">Resume
                                 <span class="required">*</span>
                             </label>
-                            <input type="file" aria-required="true"  name="resume" id="resume" class="form-control" required>
+                            <input type="file" aria-required="true"  name="resume" id="resume" class="form-control" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" aria-describedby="resume-help" required>
+                            <small id="resume-help" class="form-text">PDF, Word or image (JPG, PNG), up to 5 MB.</small>
                         </div>
                     </div>
                 </div>
@@ -124,28 +121,31 @@
 
 @push('scripts')
     <script>
-        $(document).ready(function() {
-            $(document).on('submit','#careerForm',function(e){
-                e.preventDefault();
-                $.ajax({
-                    url: "/career/create",
-                    method: "POST",
-                    data : new FormData(this),
-                    dataType: "json",
-                    contentType: false,
-                    cache: false,
-                    processData:false,
-                    success: function (data) {
-                        if(data.status==200){
-                            $('#careerForm')[0].reset();
-                            $('#alert-message').html(data.message);
-                            $('.alert').addClass('alert-success');
-                        }else{
-                            $('#alert-message').html(data.message);
-                            $('.alert').addClass('alert-danger');
-                        }
-                    }
-                });
+        $(document).on('submit', '#careerForm', function (e) {
+            e.preventDefault();
+            var form = this;
+            var $button = $(form).find('[type=submit]').prop('disabled', true);
+            var $message = $('#alert-message');
+            var showAlert = function (ok, text) {
+                $message.text(text).closest('.alert')
+                    .removeClass('alert-success alert-danger')
+                    .addClass(ok ? 'alert-success' : 'alert-danger');
+            };
+            $.ajax({
+                url: @json(route('career.store', [], false)),
+                method: 'POST',
+                data: new FormData(form),
+                dataType: 'json',
+                contentType: false,
+                cache: false,
+                processData: false
+            }).done(function (data) {
+                form.reset();
+                showAlert(true, data.message);
+            }).fail(function (xhr) {
+                showAlert(false, (xhr.responseJSON && xhr.responseJSON.message) || 'Resume not sent, please contact our support.');
+            }).always(function () {
+                $button.prop('disabled', false);
             });
         });
     </script>

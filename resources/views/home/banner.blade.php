@@ -11,7 +11,7 @@
             <li class="ds text-center slide1">
                 <span class="flexslider-overlay"></span>
                 <span class="embed-responsive embed-responsive-16by9">
-								<iframe src="https://www.youtube.com/embed/UBufeh1yv2c?feature=oembed&;showinfo=0&;autoplay=1&;controls=0&;mute=1&;loop=1&;playlist=UBufeh1yv2c" allowfullscreen=""></iframe>
+								<iframe src="https://www.youtube.com/embed/UBufeh1yv2c?feature=oembed&amp;showinfo=0&amp;autoplay=1&amp;controls=0&amp;mute=1&amp;loop=1&amp;playlist=UBufeh1yv2c" title="IT Vision showreel" allow="autoplay; encrypted-media" allowfullscreen=""></iframe>
 							</span>
                 <div class="container">
                     <div class="row">
@@ -108,7 +108,7 @@
 
                                     <div class="intro_layer page-bottom" data-animation="expandUp">
                                         <a class="btn btn-maincolor"  target="_blank" href="https://wa.me/+96176053730">Get Started</a>
-                                        <a class="btn btn-outline-maincolor" href="#">our folio</a>
+                                        <a class="btn btn-outline-maincolor" href="/works">our folio</a>
                                     </div>
                                 </div>
                                 <!-- eof .intro_layers -->

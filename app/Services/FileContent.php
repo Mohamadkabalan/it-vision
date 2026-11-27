@@ -2,64 +2,47 @@
 
 namespace App\Services;
 
-use Illuminate\Support\Arr;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
+/**
+ * Stores public form uploads on Voyager's storage disk, in the same
+ * "<directory>/<MonthYear>/<random>.<ext>" layout Voyager uses, so the admin
+ * panel can link to them.
+ */
 class FileContent
 {
-  /**
-   * @return string
-   */
-  public function handle($field)
-  {
-    if (!request()->hasFile($field)) {
-      return;
+    /** File types accepted for uploads (validated against the file contents). */
+    public const ALLOWED_EXTENSIONS = ['pdf', 'doc', 'docx', 'jpg', 'jpeg', 'png'];
+
+    /**
+     * Store the file and return its path relative to the disk root.
+     *
+     * The extension comes from the detected MIME type, never from the client's
+     * file name, so a file named "cv.php" cannot be stored as PHP.
+     */
+    public function store(UploadedFile $file, string $directory): string
+    {
+        $extension = strtolower((string) $file->extension());
+        if (! in_array($extension, self::ALLOWED_EXTENSIONS, true)) {
+            throw new \InvalidArgumentException("Refusing to store a file of type [{$extension}].");
+        }
+
+        $disk = Storage::disk($this->disk());
+        $path = trim($directory, '/').'/'.date('FY').'/';
+
+        do {
+            $filename = Str::random(20).'.'.$extension;
+        } while ($disk->exists($path.$filename));
+
+        $file->storeAs($path, $filename, $this->disk());
+
+        return $path.$filename;
     }
 
-    $files = Arr::wrap(request()->file($field));
-
-    $filesPath = [];
-    $path = $this->generatePath();
-
-    foreach ($files as $file) {
-      $filename = $this->generateFileName($file, $path);
-      $file->storeAs(
-        $path,
-        $filename.'.'.$file->getClientOriginalExtension(),
-        config('voyager.storage.disk', 'public')
-      );
-
-      array_push($filesPath, [
-        'download_link' => $path.$filename.'.'.$file->getClientOriginalExtension(),
-        'original_name' => $file->getClientOriginalName(),
-      ]);
+    protected function disk(): string
+    {
+        return config('voyager.storage.disk', 'public');
     }
-
-    return json_encode($filesPath);
-  }
-
-  /**
-   * @return string
-   */
-  protected function generatePath()
-  {
-    $slug = explode('.', request()->route()->getName())[1];
-    return $slug.DIRECTORY_SEPARATOR.date('FY').DIRECTORY_SEPARATOR;
-  }
-
-  /**
-   * @return string
-   */
-  protected function generateFileName($file, $path)
-  {
-      $filename = Str::random(20);
-      // Make sure the filename does not exist, if it does, just regenerate
-      while (Storage::disk(config('voyager.storage.disk'))->exists($path.$filename.'.'.$file->getClientOriginalExtension())) {
-        $filename = Str::random(20);
-      }
-
-
-    return $filename;
-  }
 }

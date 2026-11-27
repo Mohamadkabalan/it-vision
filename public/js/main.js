@@ -366,7 +366,8 @@ function initChart(el) {
 function initGoogleMap() {
 	//Google Map script
 	var $googleMaps = $('#map, .page_map');
-	if ( $googleMaps.length ) {
+	// The Maps API is only loaded when GOOGLE_MAPS_API_KEY is set.
+	if ( $googleMaps.length && typeof google !== 'undefined' && google.maps ) {
 		$googleMaps.each(function() {
 			var $map = $(this);
 
@@ -1290,7 +1291,7 @@ function windowLoadInit() {
 	// Instagram widget
 	if($().spectragram) {
 		var Spectra = {
-			instaToken: '__REMOVED_INSTAGRAM_ACCESS_TOKEN__',
+			instaToken: '',
 			instaID: '60c782dfecaf4050b59ff4c159246641',
 
 			init: function () {

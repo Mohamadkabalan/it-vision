@@ -23,10 +23,10 @@
         <div class="container">
             <div class="row">
                 <div class="col-md-12 text-center">
-                    <h1>Gallery Regular</h1>
+                    <h1>Works</h1>
                     <ol class="breadcrumb">
                         <li class="breadcrumb-item">
-                            <a href="./">Home</a>
+                            <a href="/">Home</a>
                         </li>
                         <li class="breadcrumb-item active">
                            Works
@@ -62,7 +62,7 @@
                         <div class="col-xl-4 col-sm-6 {{str_replace(' ','-',$key)}} design">
                             <div class="vertical-item item-gallery content-absolute gallery text-center ls">
                                 <div class="item-media">
-                                    <img src="{{ asset('storage/'.$gallery->image)}}" alt="">
+                                    <img src="{{ asset('storage/'.$gallery->image)}}" alt="{{ ucwords($key) }}" loading="lazy">
                                     <div class="media-links">
                                     </div>
                                 </div>

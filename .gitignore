@@ -1,1 +1,28 @@
+# Dependencies (installed by composer / npm)
+/vendor
+/node_modules
+
+# Environment and secrets
 .env
+.env.backup
+.env.*.local
+/storage/*.key
+
+# User uploads: public/storage is the symlink created by `php artisan storage:link`
+/public/storage
+/public/hot
+
+# Tooling caches and logs
+.phpunit.result.cache
+npm-debug.log
+yarn-error.log
+docker-compose.override.yml
+Homestead.json
+Homestead.yaml
+
+# IDE / OS files
+/.idea
+/.vscode
+*.swp
+.DS_Store
+Thumbs.db

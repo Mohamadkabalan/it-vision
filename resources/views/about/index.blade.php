@@ -23,7 +23,7 @@
                     <h1>About</h1>
                     <ol class="breadcrumb">
                         <li class="breadcrumb-item">
-                            <a href="./">Home</a>
+                            <a href="/">Home</a>
                         </li>
                         <li class="breadcrumb-item active">
                             About
